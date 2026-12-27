@@ -1,13 +1,85 @@
 <!doctype html>
 <html lang="en">
   <head>
+
+    <!-- ========================================
+         1. BASIC CONFIGURATION
+    ========================================= -->
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>angelcodesolutions-website</title>
+
+    <!-- ========================================
+         2. WEBSITE TITLE AND SEO
+    ========================================= -->
+    <title>AngelCode Solutions | Web Design & Software Development</title>
+
+    <meta
+      name="description"
+      content="AngelCode Solutions provides professional website design, custom web applications, and software development services for small businesses in San Antonio, Texas."
+    />
+
+    <meta name="author" content="AngelCode Solutions" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- ========================================
+         3. CANONICAL URL
+    ========================================= -->
+    <link rel="canonical" href="https://angelcodesolutions.com/" />
+
+    <!-- ========================================
+         4. WEBSITE FAVICON
+    ========================================= -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- ========================================
+         5. SOCIAL MEDIA - OPEN GRAPH
+    ========================================= -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AngelCode Solutions" />
+    <meta property="og:title" content="AngelCode Solutions" />
+
+    <meta
+      property="og:description"
+      content="Innovative software solutions, professional websites, and custom web applications for small businesses."
+    />
+
+    <meta property="og:url" content="https://angelcodesolutions.com/" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- ========================================
+         6. GOOGLE STRUCTURED DATA
+    ========================================= -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "AngelCode Solutions",
+        "url": "https://angelcodesolutions.com/",
+        "description": "Professional web design and software development services for small businesses.",
+        "areaServed": {
+          "@type": "City",
+          "name": "San Antonio",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Texas"
+          }
+        }
+      }
+    </script>
+
   </head>
+
   <body>
+
+    <!-- ========================================
+         7. REACT APPLICATION ROOT
+    ========================================= -->
     <div id="root"></div>
+
+    <!-- ========================================
+         8. APPLICATION ENTRY POINT
+    ========================================= -->
     <script type="module" src="/src/main.jsx"></script>
+
   </body>
 </html>

@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Link } from "react-router-dom";
+
 
 import {
     FaGlobe,
@@ -92,13 +92,13 @@ const Home = () => {
                         {/* Call-to-action buttons */}
                         <div className="hero-buttons">
 
-                            <Link
-                                to="/get-started"
+                            <a
+                                href="#contact"
                                 className="hero-primary"
                             >
                                 Get Started
                                 <FaArrowRight />
-                            </Link>
+                            </a>
                             {/* Navigate to the projects section */}
                             <a
                                 href="#projects"
@@ -160,13 +160,13 @@ const Home = () => {
                                     need and how you run your business.
                                 </p>
 
-                                <Link
-                                    to="/get-started"
+                                <a
+                                    href="#contact"
                                     className="about-button"
                                 >
                                     Let's Work Together
                                     <FaArrowRight />
-                                </Link>
+                                    </a>
 
                             </div>
 
@@ -323,13 +323,13 @@ const Home = () => {
                             solution that helps your business succeed.
                         </p>
 
-                        <Link
-                            to="/get-started"
+                       <a
+                            href="#contact"
                             className="hero-primary"
                         >
                             Start Your Project
                             <FaArrowRight />
-                        </Link>
+                        </a>
 
                     </div>
 

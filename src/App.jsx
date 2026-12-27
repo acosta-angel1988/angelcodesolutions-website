@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
-import GetStarted from "./pages/GetStarted";
+
 
 const App = () => {
     return (

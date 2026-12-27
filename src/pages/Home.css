@@ -1,0 +1,562 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+
+/* ========================================
+   HOME VARIABLES
+======================================== */
+
+.home-wrapper {
+    --home-navy: #081525;
+    --home-dark-blue: #112238;
+    --home-cyan: #00bfff;
+    --home-blue: #007bff;
+    --home-text: #334155;
+    --home-light: #f1f5f9;
+    --home-white: #ffffff;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.home-container {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.hero-section {
+    width: 100%;
+    min-height: 550px;
+    padding: 100px 30px;
+
+    background: linear-gradient(
+        135deg,
+        #081525,
+        #112238,
+        #16304d
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hero-subtitle {
+    color: var(--home-cyan);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0 0 25px;
+}
+
+.hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 800;
+    color: var(--home-white);
+    line-height: 1.2;
+    margin: 0 0 25px;
+}
+
+.hero-title span {
+    color: var(--home-cyan);
+}
+
+.hero-description {
+    color: #b0bfd0;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.hero-primary,
+.hero-secondary,
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.hero-primary,
+.about-button {
+    background-color: #0069d9;
+    color: #ffffff;
+    border: 2px solid #0069d9;
+}
+
+.hero-primary:hover,
+.about-button:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.25);
+}
+
+.hero-secondary {
+    background-color: transparent;
+    color: var(--home-cyan);
+    border: 2px solid var(--home-cyan);
+}
+
+.hero-secondary:hover {
+    background-color: var(--home-cyan);
+    color: var(--home-navy);
+    transform: translateY(-3px);
+}
+
+.hero-primary:focus-visible,
+.hero-secondary:focus-visible,
+.about-button:focus-visible {
+    outline: 3px solid var(--home-cyan);
+    outline-offset: 5px;
+}
+
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.section-heading {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 60px;
+}
+
+.section-subtitle {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #0069d9;
+    margin: 0 0 15px;
+}
+
+.section-heading h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    color: var(--home-navy);
+    margin: 0 0 20px;
+}
+
+.section-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--home-text);
+    margin: 0;
+}
+
+
+/* ========================================
+   INTRODUCTION SECTION
+======================================== */
+
+.introduction {
+    width: 100%;
+    padding: 100px 0;
+    background-color: var(--home-white);
+}
+
+.companyName_image {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.companyName_image img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 15px;
+
+    box-shadow:
+        0 10px 35px rgba(8, 21, 37, 0.15);
+}
+
+.Intro_paragraph {
+    color: var(--home-text);
+}
+
+.Intro_paragraph p {
+    font-size: 17px;
+    line-height: 1.9;
+    margin: 0 0 20px;
+}
+
+.Intro_paragraph .about-button {
+    margin-top: 15px;
+}
+
+
+/* ========================================
+   SERVICES SECTION
+======================================== */
+
+.home-services {
+    width: 100%;
+    padding: 100px 0;
+    background-color: var(--home-light);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--home-white);
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 40px 25px;
+    text-align: center;
+
+    box-shadow:
+        0 5px 20px rgba(8, 21, 37, 0.05);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--home-cyan);
+
+    box-shadow:
+        0 12px 30px rgba(8, 21, 37, 0.12);
+}
+
+.service-icon {
+    font-size: 45px;
+    color: var(--home-blue);
+    margin-bottom: 25px;
+}
+
+.service-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--home-navy);
+    margin: 0 0 15px;
+}
+
+.service-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--home-text);
+    margin: 0;
+}
+
+.services-button-container {
+    text-align: center;
+    margin-top: 50px;
+}
+
+
+/* ========================================
+   PROJECTS SECTION
+======================================== */
+
+.projects {
+    width: 100%;
+    padding: 100px 0;
+    background-color: var(--home-white);
+    text-align: center;
+}
+
+.project-List {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.project-List p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--home-text);
+    margin: 0 0 20px;
+}
+
+.project-Title {
+    max-width: 850px;
+    margin: 60px auto 0;
+    padding: 60px 30px;
+
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 15px;
+}
+
+.project-icon {
+    font-size: 60px;
+    color: var(--home-blue);
+    margin-bottom: 25px;
+}
+
+.project-Title h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #0069d9;
+    margin: 0 0 20px;
+}
+
+.project-Title p {
+    color: var(--home-text);
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* ========================================
+   CALL TO ACTION
+======================================== */
+
+.home-cta {
+    width: 100%;
+    padding: 80px 0;
+
+    background: linear-gradient(
+        135deg,
+        #081525,
+        #16304d
+    );
+
+    text-align: center;
+}
+
+.home-cta h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    color: var(--home-white);
+    margin: 0 0 20px;
+}
+
+.home-cta p {
+    max-width: 750px;
+    margin: 0 auto 30px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #b0bfd0;
+}
+
+
+/* ========================================
+   CONTACT SECTION
+======================================== */
+
+.home-contact {
+    width: 100%;
+    padding: 80px 0;
+    background-color: var(--home-light);
+}
+
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .companyName_image {
+        gap: 35px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .introduction,
+    .home-services,
+    .projects {
+        padding: 80px 0;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+
+    .home-container {
+        padding: 0 20px;
+    }
+
+    .hero-section {
+        min-height: 450px;
+        padding: 70px 20px;
+    }
+
+    .hero-subtitle {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .companyName_image {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .Intro_paragraph {
+        text-align: center;
+    }
+
+    .Intro_paragraph p,
+    .project-List p {
+        font-size: 16px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .introduction,
+    .home-services,
+    .projects,
+    .home-contact,
+    .home-cta {
+        padding: 60px 0;
+    }
+
+    .services-grid {
+        gap: 20px;
+    }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 480px) {
+
+    .hero-section {
+        min-height: 400px;
+        padding: 60px 15px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 280px;
+        margin: 30px auto 0;
+    }
+
+    .hero-primary,
+    .hero-secondary,
+    .about-button {
+        font-size: 14px;
+        padding: 13px 20px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        padding: 30px 20px;
+    }
+
+    .project-Title {
+        padding: 40px 20px;
+        margin-top: 35px;
+    }
+
+    .introduction,
+    .home-services,
+    .projects,
+    .home-contact,
+    .home-cta {
+        padding: 45px 0;
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-primary,
+    .hero-secondary,
+    .about-button,
+    .service-card {
+        transition: none;
+    }
+
+    .hero-primary:hover,
+    .hero-secondary:hover,
+    .about-button:hover,
+    .service-card:hover {
+        transform: none;
+    }
+
+}

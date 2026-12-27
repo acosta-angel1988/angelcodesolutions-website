@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+
+/* Main Header */
+
+.header {
+    width: 100%;
+    background-color: #081525;
+    border-bottom: 1px solid #24364b;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Header Container */
+
+.header-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    box-sizing: border-box;
+}
+
+
+/* Company Branding */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+}
+
+.brand-icon {
+    color: #00bfff;
+    font-size: 40px;
+    flex-shrink: 0;
+}
+
+
+/* Company Name */
+
+.company-name h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin: 0;
+}
+
+.company-name h1 span {
+    color: #00bfff;
+}
+
+
+/* Company Subtitle */
+
+.company-name p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin: 5px 0 0;
+}
+
+
+/* Navigation */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navigation a {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #ffffff;
+    text-decoration: none;
+    position: relative;
+    padding: 8px 0;
+    transition: color 0.3s ease;
+}
+
+
+/* Navigation Hover */
+
+.navigation a:hover {
+    color: #00bfff;
+}
+
+.navigation a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #00bfff;
+    transition: width 0.3s ease;
+}
+
+.navigation a:hover::after {
+    width: 100%;
+}
+
+
+/* Keyboard Focus */
+
+.navigation a:focus-visible,
+.menu-toggle:focus-visible,
+.brand:focus-visible {
+    outline: 2px solid #00bfff;
+    outline-offset: 5px;
+}
+
+
+/* Mobile Menu Button */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    color: #00bfff;
+}
+
+
+/* Tablet and Mobile */
+
+@media (max-width: 1100px) {
+
+    .header-container {
+        padding: 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #081525;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+        gap: 15px;
+        box-sizing: border-box;
+        border-top: 1px solid #24364b;
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .navigation a {
+        text-align: center;
+        padding: 12px;
+    }
+
+}
+
+
+/* Small Mobile Devices */
+
+@media (max-width: 480px) {
+
+    .header-container {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .company-name h1 {
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+
+    .company-name p {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .brand-icon {
+        font-size: 26px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+}

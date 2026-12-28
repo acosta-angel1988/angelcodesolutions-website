@@ -18,9 +18,9 @@ const ContactUs = () => {
     // EmailJS Configuration
     // =====================================
 
-    const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-    const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    const serviceID = "service_yt12uhi";
+    const templateID = "template_06z38qs";
+    const publicKey = "scxire9zQ89oJ0SVz";
 
     // =====================================
     // Validate Form
@@ -55,19 +55,13 @@ const ContactUs = () => {
 
         try {
 
-            // Verify EmailJS credentials
+            // Verify EmailJS configuration
 
             console.log("Service ID:", serviceID);
             console.log("Template ID:", templateID);
             console.log("Public Key Loaded:", Boolean(publicKey));
 
-            if (!serviceID || !templateID || !publicKey) {
-                throw new Error(
-                    "Missing EmailJS environment variables."
-                );
-            }
-
-            // Send customer message
+            // Send email
 
             const response = await emailjs.sendForm(
                 serviceID,
@@ -91,7 +85,7 @@ const ContactUs = () => {
 
         } catch (error) {
 
-            // Display error details
+            // Display detailed error information
 
             console.error("EmailJS Error:", error);
             console.error("Error Status:", error.status);
@@ -101,7 +95,9 @@ const ContactUs = () => {
             );
 
             setStatus(
-                "Unable to send message. Please try again."
+                `Unable to send message: ${
+                    error.text || error.message || "Unknown error"
+                }`
             );
 
         } finally {

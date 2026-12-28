@@ -1,16 +1,31 @@
-import { memo, useState, useRef } from 'react';
+import { memo, useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
 import "./ContactUs.css";
 
-
 const ContactUs = () => {
+
+    // =====================================
+    // Form Reference and State
+    // =====================================
+
     const form = useRef(null);
 
     const [isValid, setIsValid] = useState(false);
     const [sending, setSending] = useState(false);
     const [status, setStatus] = useState("");
 
-    // Validate form
+    // =====================================
+    // EmailJS Configuration
+    // =====================================
+
+    const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    // =====================================
+    // Validate Form
+    // =====================================
+
     const validateForm = () => {
 
         if (!form.current) return;
@@ -25,7 +40,10 @@ const ContactUs = () => {
         );
     };
 
-    // Send message using EmailJS
+    // =====================================
+    // Send Message Using EmailJS
+    // =====================================
+
     const sendEmail = async (e) => {
 
         e.preventDefault();
@@ -37,25 +55,54 @@ const ContactUs = () => {
 
         try {
 
-            await emailjs.sendForm(
-                "YOUR_SERVICE_ID",
-                "YOUR_TEMPLATE_ID",
+            // Verify EmailJS credentials
+
+            console.log("Service ID:", serviceID);
+            console.log("Template ID:", templateID);
+            console.log("Public Key Loaded:", Boolean(publicKey));
+
+            if (!serviceID || !templateID || !publicKey) {
+                throw new Error(
+                    "Missing EmailJS environment variables."
+                );
+            }
+
+            // Send customer message
+
+            const response = await emailjs.sendForm(
+                serviceID,
+                templateID,
                 form.current,
                 {
-                    publicKey: "YOUR_PUBLIC_KEY"
+                    publicKey: publicKey
                 }
             );
 
+            // Successful response
+
+            console.log("EmailJS Success:", response);
+
             setStatus("Your message was sent successfully!");
+
+            // Reset form
 
             form.current.reset();
             setIsValid(false);
 
         } catch (error) {
 
-            console.error(error);
+            // Display error details
 
-            setStatus("Unable to send message. Please try again.");
+            console.error("EmailJS Error:", error);
+            console.error("Error Status:", error.status);
+            console.error(
+                "Error Details:",
+                error.text || error.message
+            );
+
+            setStatus(
+                "Unable to send message. Please try again."
+            );
 
         } finally {
 
@@ -63,9 +110,15 @@ const ContactUs = () => {
         }
     };
 
+    // =====================================
+    // Contact Us Section
+    // =====================================
+
     return (
         <section className="contact-section">
             <div className="contact-container">
+
+                {/* Contact Header */}
 
                 <h1>Contact Us</h1>
 
@@ -74,12 +127,16 @@ const ContactUs = () => {
                     to bring your ideas to life.
                 </p>
 
+                {/* Contact Form */}
+
                 <form
                     ref={form}
                     onChange={validateForm}
                     onSubmit={sendEmail}
                     className="contact-form"
                 >
+
+                    {/* Full Name */}
 
                     <label htmlFor="name">Full Name</label>
 
@@ -91,6 +148,8 @@ const ContactUs = () => {
                         required
                     />
 
+                    {/* Email Address */}
+
                     <label htmlFor="email">Email Address</label>
 
                     <input
@@ -100,6 +159,8 @@ const ContactUs = () => {
                         placeholder="Enter your email address"
                         required
                     />
+
+                    {/* Subject */}
 
                     <label htmlFor="subject">Subject</label>
 
@@ -111,6 +172,8 @@ const ContactUs = () => {
                         required
                     />
 
+                    {/* Message */}
+
                     <label htmlFor="message">Message</label>
 
                     <textarea
@@ -121,6 +184,8 @@ const ContactUs = () => {
                         required
                     />
 
+                    {/* Submit Button */}
+
                     <button
                         type="submit"
                         disabled={!isValid || sending}
@@ -128,14 +193,17 @@ const ContactUs = () => {
                         {sending ? "Sending..." : "Send Message"}
                     </button>
 
+                    {/* Form Status */}
+
                     <p className="form-status" role="status">
                         {status}
                     </p>
 
                 </form>
+
             </div>
         </section>
-  );
+    );
 };
 
 export default memo(ContactUs);
